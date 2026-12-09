@@ -47,10 +47,11 @@ Sửa gì ở đâu:
 
 | Muốn đổi | Sửa chỗ nào |
 | :-- | :-- |
-| Màu sắc | Khối `palette` đầu file (`GREEN`, `CYAN`, `MAG`, …) |
+| Màu sắc | Khối `palette` đầu file (`PINK`, `CYAN`, `PURPLE`, `AMBER`, `ICE`) |
 | Chữ trên banner | Hàm `banner()` — biến `t` và `sub` |
 | Tên mục (ABOUT, STACK…) | Danh sách cuối hàm `main()` |
 | Icon pixel của mục | `SPRITES` — mỗi sprite là lưới 7×7 bằng `0`/`1` |
+| Sơ đồ cụm k8s | Hàm `cluster()` — box, dây nối và packet đều theo toạ độ lưới |
 | Thanh % ngôn ngữ | `tools/wrapped-2026.json` → chạy lại script |
 | Số liệu thẻ 2026 | Cũng từ `wrapped-2026.json`, tự tính lại |
 

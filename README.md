@@ -4,17 +4,31 @@
 
 <br/>
 
-![Go](https://img.shields.io/badge/Go-3DDC97?style=flat-square&logo=go&logoColor=0B0E17)
-![Python](https://img.shields.io/badge/Python-5BC8F5?style=flat-square&logo=python&logoColor=0B0E17)
-![JavaScript](https://img.shields.io/badge/JavaScript-FFD166?style=flat-square&logo=javascript&logoColor=0B0E17)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-FF6AC1?style=flat-square&logo=postgresql&logoColor=0B0E17)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-5BC8F5?style=flat-square&logo=kubernetes&logoColor=0B0E17)
-![Docker](https://img.shields.io/badge/Docker-3DDC97?style=flat-square&logo=docker&logoColor=0B0E17)
-![Linux](https://img.shields.io/badge/Linux-FFD166?style=flat-square&logo=linux&logoColor=0B0E17)
+![Go](https://img.shields.io/badge/Go-FF2A6D?style=flat-square&logo=go&logoColor=05030D)
+![Python](https://img.shields.io/badge/Python-05D9E8?style=flat-square&logo=python&logoColor=05030D)
+![JavaScript](https://img.shields.io/badge/JavaScript-FFD319?style=flat-square&logo=javascript&logoColor=05030D)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-B14AED?style=flat-square&logo=postgresql&logoColor=05030D)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-05D9E8?style=flat-square&logo=kubernetes&logoColor=05030D)
+![Docker](https://img.shields.io/badge/Docker-FF2A6D?style=flat-square&logo=docker&logoColor=05030D)
+![Linux](https://img.shields.io/badge/Linux-FFD319?style=flat-square&logo=linux&logoColor=05030D)
 
-<img src="https://komarev.com/ghpvc/?username=dachanh&style=flat-square&color=3DDC97&label=VISITORS" alt="profile views" />
+<img src="https://komarev.com/ghpvc/?username=dachanh&style=flat-square&color=FF2A6D&label=VISITORS" alt="profile views" />
 
 </div>
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+<img src="assets/h-infra.svg" width="100%" alt="CLUSTER" />
+
+<div align="center">
+
+<img src="assets/cluster.svg" width="100%" alt="kubernetes cluster diagram" />
+
+</div>
+
+> **Git is the source of truth.** Argo CD reconciles it into the cluster, the
+> scheduler finds a node, and the pods come up. If it isn't in the repo, it
+> doesn't exist — and if it drifts, it gets put back.
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -24,14 +38,18 @@
 $ whoami
 dachanh — backend & platform. Go first, Python close behind.
 
+$ kubectl config current-context
+infra@everything — clusters, pipelines, delivery, the boring plumbing
+
 $ ls ~/interests
-kubernetes/   data-pipelines/   llm-ops/   low-level/
+kubernetes/   gitops/   data-pipelines/   observability/   low-level/
 
 $ uptime
 on GitHub since 2017 · 147 public repos · 3,618 contributions in 2026
 ```
 
-- 🟩 **Go** for services and tooling, **Python** for data and LLM work
+- 🩷 **Infra first.** Clusters, GitOps, pipelines — the layer everything else stands on
+- 🟦 **Go** for services and tooling, **Python** for data work
 - 📦 Lives in **Kubernetes** land: Kustomize, operators, GitOps-style delivery
 - 🔁 Streams and pipelines: Postgres → Debezium → Kafka, Airflow, dbt
 - 🧪 Public repos here are mostly labs — most of 2026 happened in private ones
@@ -49,8 +67,7 @@ on GitHub since 2017 · 147 public repos · 3,618 contributions in 2026
 
 **Languages** &nbsp;`Go` `Python` `JavaScript` `Shell`<br/>
 **Platform** &nbsp;`Kubernetes` `Kustomize` `Docker` `Terraform` `Linux`<br/>
-**Data** &nbsp;`PostgreSQL` `Kafka` `Debezium` `Airflow` `dbt`<br/>
-**AI** &nbsp;`LLM serving` `RAG` `LLMOps`
+**Data** &nbsp;`PostgreSQL` `Kafka` `Debezium` `Airflow` `dbt`
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
@@ -73,12 +90,12 @@ on GitHub since 2017 · 147 public repos · 3,618 contributions in 2026
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=dachanh&show_icons=true&hide_border=true&bg_color=141A2E&title_color=3DDC97&text_color=E9F1FF&icon_color=FF6AC1&ring_color=5BC8F5" alt="github stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dachanh&layout=compact&langs_count=8&hide_border=true&bg_color=141A2E&title_color=3DDC97&text_color=E9F1FF" alt="top languages" />
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=dachanh&show_icons=true&hide_border=true&bg_color=0D0A1A&title_color=FF2A6D&text_color=D1F7FF&icon_color=B14AED&ring_color=05D9E8" alt="github stats" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=dachanh&layout=compact&langs_count=8&hide_border=true&bg_color=0D0A1A&title_color=FF2A6D&text_color=D1F7FF" alt="top languages" />
 
 <br/>
 
-<img height="165" src="https://streak-stats.demolab.com/?user=dachanh&hide_border=true&background=141A2E&stroke=2F3A5C&ring=3DDC97&fire=FF6AC1&currStreakLabel=3DDC97&sideLabels=E9F1FF&dates=7D89A8&currStreakNum=E9F1FF&sideNums=E9F1FF" alt="streak" />
+<img height="165" src="https://streak-stats.demolab.com/?user=dachanh&hide_border=true&background=0D0A1A&stroke=3A2A5C&ring=FF2A6D&fire=B14AED&currStreakLabel=FF2A6D&sideLabels=D1F7FF&dates=7A6CA8&currStreakNum=D1F7FF&sideNums=D1F7FF" alt="streak" />
 
 </div>
 
@@ -107,12 +124,12 @@ on GitHub since 2017 · 147 public repos · 3,618 contributions in 2026
 <div align="center">
 
 <!-- TODO: điền link thật rồi bỏ comment. Đừng để email cá nhân ở đây nếu không muốn bị bot quét. -->
-<a href="https://github.com/dachanh"><img src="https://img.shields.io/badge/GitHub-141A2E?style=flat-square&logo=github&logoColor=3DDC97" alt="github" /></a>
-<!-- <a href="https://www.linkedin.com/in/USERNAME"><img src="https://img.shields.io/badge/LinkedIn-141A2E?style=flat-square&logo=linkedin&logoColor=5BC8F5" alt="linkedin" /></a> -->
-<!-- <a href="mailto:YOU@EXAMPLE.COM"><img src="https://img.shields.io/badge/Email-141A2E?style=flat-square&logo=gmail&logoColor=FF6AC1" alt="email" /></a> -->
+<a href="https://github.com/dachanh"><img src="https://img.shields.io/badge/GitHub-0D0A1A?style=flat-square&logo=github&logoColor=FF2A6D" alt="github" /></a>
+<!-- <a href="https://www.linkedin.com/in/USERNAME"><img src="https://img.shields.io/badge/LinkedIn-0D0A1A?style=flat-square&logo=linkedin&logoColor=05D9E8" alt="linkedin" /></a> -->
+<!-- <a href="mailto:YOU@EXAMPLE.COM"><img src="https://img.shields.io/badge/Email-0D0A1A?style=flat-square&logo=gmail&logoColor=B14AED" alt="email" /></a> -->
 
 <br/><br/>
 
-<sub>`press start to continue` ▸ pixel assets generated by <a href="tools/pixel.py"><code>tools/pixel.py</code></a></sub>
+<sub>`jack in` ▸ pixel assets generated by <a href="tools/pixel.py"><code>tools/pixel.py</code></a></sub>
 
 </div>
