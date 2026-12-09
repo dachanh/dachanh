@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/**"]
+    paths: ["tools/**", ".github/workflows/plates.yml"]
 
 jobs:
   render:
@@ -24,9 +24,14 @@ jobs:
         run: python3 tools/art.py
 
       - name: render the companion
-        run: python3 tools/pokemon.py
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        uses: dachanh/git-pokemon@v1
+        id: companion
+        with:
+          species: charmander
+          thresholds: "0 1200 3500"
+          out: assets
+
+      - run: echo "Today you are a ${{ steps.companion.outputs.form }}."
 
       - name: commit any change
         run: |

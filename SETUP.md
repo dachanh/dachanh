@@ -14,7 +14,7 @@ Có hai phiên bản, GitHub tự chọn theo theme của người xem:
 | :-- | :-- |
 | `assets/hero-light.svg` | người xem để GitHub ở light theme — nền giấy ngà |
 | `assets/hero-dark.svg` | dark theme — nền `#0D1117` trùng nền GitHub nên ảnh hoà vào trang |
-| `assets/pokemon-*.svg` | tấm Pokémon tiến hoá, cũng hai phiên bản |
+| `assets/pokemon-paper.svg` · `pokemon-dark.svg` | tấm Pokémon, do git-pokemon vẽ |
 
 Chuyển đổi bằng thẻ `<picture>` + `prefers-color-scheme` ở đầu `README.md`.
 
@@ -31,39 +31,32 @@ python3 tools/art.py
 | Tên, dòng mô tả | Hàm `hero()`, phần `nameplate` |
 | Sơ đồ cụm | Hàm `hero()`, phần `cluster topology` — toạ độ box, dây nối, mũi tên |
 | Bốn con số | Danh sách `figures` (số repo đang gõ tay là `147`) |
-| Số liệu | Không có file tĩnh nào — `tools/ghdata.py` đọc thẳng lịch contribution công khai của GitHub |
+| Số liệu hero | Không có file tĩnh nào — `tools/ghdata.py` đọc thẳng lịch contribution công khai của GitHub |
 
 Chữ dùng họ font chung (`Georgia`, rồi `serif`) chứ không phải web font, vì GitHub phục vụ
 ảnh qua proxy và proxy đó không tải font ngoài.
 
 ## Con Pokémon tiến hoá
 
-`tools/pokemon.py` vẽ tấm thứ hai: Pokémon tiến hoá theo số contribution thật.
+Tấm thứ hai do [**dachanh/git-pokemon**](https://github.com/dachanh/git-pokemon) vẽ —
+dự án riêng, repo này chỉ gọi nó qua `uses:`. Cấu hình nằm trong
+`.github/workflows/plates.yml`:
 
-Dòng tiến hoá nằm ở đầu file, đổi là xong:
-
-```python
-EVOLUTION_LINE = [
-    (81,  "Magnemite", "ELECTRIC / STEEL", 0),
-    (82,  "Magneton",  "ELECTRIC / STEEL", 1500),
-    (462, "Magnezone", "ELECTRIC / STEEL", 4000),
-]
+```yaml
+- uses: dachanh/git-pokemon@v1
+  with:
+    species: charmander
+    thresholds: "0 1200 3500"
+    out: assets
 ```
 
-Bốn giá trị: **ID Pokédex quốc gia**, tên hiển thị, hệ, và **số contribution cần để đạt
-giai đoạn đó**. Thêm bớt bao nhiêu giai đoạn cũng được, script tự tính theo độ dài list.
-Vài dòng khác: Charmander 4 / 5 / 6, Bulbasaur 1 / 2 / 3, Dratini 147 / 148 / 149,
-Larvitar 246 / 247 / 248.
+Đổi `species` sang bất kỳ dòng nào trong 59 dòng có sẵn, hoặc tên một legendary
+(`mewtwo`, `rayquaza`, `mew`...) — legendary thì hiện Ditto cho tới khi đủ 6.000
+contribution. Thêm `ascend: "mega y"` để có thêm một giai đoạn Mega/Gigantamax.
 
-**Shiny** tính deterministic từ GitHub ID của bạn: cứ 10 contribution là một lượt quay,
-tỉ lệ 1/8192 mỗi lượt, giống luật trong game. Ra rồi thì cố định mãi, không đổi theo ngày.
-Hiện ở 3.717 contribution là 372 lượt quay. Muốn dễ hơn thì giảm `SHINY_ODDS`.
-
-> **Về bản quyền:** sprite lấy từ kho [PokeAPI/sprites](https://github.com/PokeAPI/sprites),
-> và đó là tài sản của Nintendo / Game Freak — bạn đã biết và chấp nhận khi chọn hướng này.
-> Script nhúng thẳng PNG dưới dạng base64 vào SVG (GitHub chặn ảnh tải tài nguyên ngoài),
-> nên repo public của bạn có chứa sprite đó. Nếu sau này muốn gỡ, thay `EVOLUTION_LINE`
-> bằng hình tự vẽ là đủ, phần còn lại không phải sửa.
+`thresholds` đang đặt `0 1200 3500` thay vì đường cong mặc định `0 1300 4000`, để
+ở mức 3.7k contribution hiện tại là đã Charizard. Bỏ dòng đó đi thì quay về mặc định
+và sẽ là Charmeleon cho tới khi đủ 4.000.
 
 ## Tự cập nhật
 

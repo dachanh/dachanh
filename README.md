@@ -7,10 +7,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/pokemon-dark.svg">
-  <img src="assets/pokemon-light.svg" width="100%" alt="a Magneton, evolving on real contributions" />
+  <img src="assets/pokemon-paper.svg" width="100%" alt="a Charizard, evolving on real contributions" />
 </picture>
 
-<sub>The companion evolves on real contributions and is redrawn every morning.</sub>
+<sub>The companion evolves on real contributions, redrawn every morning by <a href="https://github.com/dachanh/git-pokemon">git-pokemon</a>.</sub>
 
 </div>
 
