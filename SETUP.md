@@ -14,6 +14,7 @@ Có hai phiên bản, GitHub tự chọn theo theme của người xem:
 | :-- | :-- |
 | `assets/hero-light.svg` | người xem để GitHub ở light theme — nền giấy ngà |
 | `assets/hero-dark.svg` | dark theme — nền `#0D1117` trùng nền GitHub nên ảnh hoà vào trang |
+| `assets/pokemon-*.svg` | tấm Pokémon tiến hoá, cũng hai phiên bản |
 
 Chuyển đổi bằng thẻ `<picture>` + `prefers-color-scheme` ở đầu `README.md`.
 
@@ -30,29 +31,50 @@ python3 tools/art.py
 | Tên, dòng mô tả | Hàm `hero()`, phần `nameplate` |
 | Sơ đồ cụm | Hàm `hero()`, phần `cluster topology` — toạ độ box, dây nối, mũi tên |
 | Bốn con số | Danh sách `figures` (số repo đang gõ tay là `147`) |
-| Số liệu năm | `tools/wrapped-2026.json`, script tự tính lại |
+| Số liệu | Không có file tĩnh nào — `tools/ghdata.py` đọc thẳng lịch contribution công khai của GitHub |
 
 Chữ dùng họ font chung (`Georgia`, rồi `serif`) chứ không phải web font, vì GitHub phục vụ
 ảnh qua proxy và proxy đó không tải font ngoài.
 
-Lấy số liệu mới (cuối năm hoặc sang năm sau):
+## Con Pokémon tiến hoá
 
-```bash
-curl -s 'https://git-wrapped.com/api/github/wrapped?username=dachanh&year=2026' \
-  -o tools/wrapped-2026.json
-python3 tools/art.py
+`tools/pokemon.py` vẽ tấm thứ hai: Pokémon tiến hoá theo số contribution thật.
+
+Dòng tiến hoá nằm ở đầu file, đổi là xong:
+
+```python
+EVOLUTION_LINE = [
+    (81,  "Magnemite", "ELECTRIC / STEEL", 0),
+    (82,  "Magneton",  "ELECTRIC / STEEL", 1500),
+    (462, "Magnezone", "ELECTRIC / STEEL", 4000),
+]
 ```
 
-## Con rắn ăn contribution
+Bốn giá trị: **ID Pokédex quốc gia**, tên hiển thị, hệ, và **số contribution cần để đạt
+giai đoạn đó**. Thêm bớt bao nhiêu giai đoạn cũng được, script tự tính theo độ dài list.
+Vài dòng khác: Charmander 4 / 5 / 6, Bulbasaur 1 / 2 / 3, Dratini 147 / 148 / 149,
+Larvitar 246 / 247 / 248.
 
-`.github/workflows/snake.yml` vẫn chạy mỗi 12 tiếng và đẩy `github-snake.svg` sang nhánh
-`output`, nhưng README không hiển thị nó. Muốn bật thì thêm dòng này vào cuối mục *About*:
+**Shiny** tính deterministic từ GitHub ID của bạn: cứ 10 contribution là một lượt quay,
+tỉ lệ 1/8192 mỗi lượt, giống luật trong game. Ra rồi thì cố định mãi, không đổi theo ngày.
+Hiện ở 3.717 contribution là 372 lượt quay. Muốn dễ hơn thì giảm `SHINY_ODDS`.
 
-```markdown
-<img src="https://raw.githubusercontent.com/dachanh/dachanh/output/github-snake.svg" width="100%" alt="" />
-```
+> **Về bản quyền:** sprite lấy từ kho [PokeAPI/sprites](https://github.com/PokeAPI/sprites),
+> và đó là tài sản của Nintendo / Game Freak — bạn đã biết và chấp nhận khi chọn hướng này.
+> Script nhúng thẳng PNG dưới dạng base64 vào SVG (GitHub chặn ảnh tải tài nguyên ngoài),
+> nên repo public của bạn có chứa sprite đó. Nếu sau này muốn gỡ, thay `EVOLUTION_LINE`
+> bằng hình tự vẽ là đủ, phần còn lại không phải sửa.
 
-Không dùng nữa thì xoá `.github/workflows/` và nhánh `output`.
+## Tự cập nhật
+
+`.github/workflows/plates.yml` chạy 04:17 UTC mỗi ngày (và khi bạn sửa `tools/`), vẽ lại
+cả hai tấm rồi commit nếu có thay đổi. Chạy tay ở tab **Actions** → *refresh profile plates*.
+
+Workflow cần quyền ghi: **Settings → Actions → General → Workflow permissions** →
+*Read and write permissions*.
+
+Workflow `snake.yml` cũ đã xoá vì README không dùng nữa. Nhánh `output` vẫn còn,
+xoá được nếu muốn.
 
 ## Còn phải tự điền
 

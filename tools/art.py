@@ -12,12 +12,15 @@ these files through an image proxy that will not load a web font.
 
     python3 tools/art.py
 """
-import json
 import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import ghdata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
-DATA = pathlib.Path(__file__).resolve().parent / "wrapped-2026.json"
+USER = "dachanh"
 
 SERIF = ("Georgia,&apos;Iowan Old Style&apos;,&apos;Palatino Linotype&apos;,"
          "&apos;Times New Roman&apos;,serif")
@@ -84,14 +87,8 @@ def tri(cx, cy, r, fill, down=False):
     return f'<polygon points="{pts}" fill="{fill}"/>'
 
 
-def hero(t, d):
-    cal = d["calendar"]
-    total = sum(c["count"] for c in cal)
-    active = sum(1 for c in cal if c["count"] > 0)
-    streak = cur = 0
-    for c in cal:
-        cur = cur + 1 if c["count"] > 0 else 0
-        streak = max(streak, cur)
+def hero(t, s):
+    cal, total, active, streak = s["days"], s["total"], s["active"], s["streak"]
 
     o = [box(0, 0, W, H, t["paper"])]
     o.append(box(14.5, 14.5, W - 29, H - 29, "none", t["ink"], 1.3))
@@ -161,7 +158,7 @@ def hero(t, d):
     # ---- the year -----------------------------------------------------------
     o.append(line(64, 606, W - 64, 606, t["rule"], 0.8))
     figures = [(f"{total:,}", "CONTRIBUTIONS"), (f"{streak}", "DAY STREAK"),
-               (f"{active}/{len(cal)}", "ACTIVE DAYS"), ("147", "REPOSITORIES")]
+               (f"{active}/{s['span']}", "ACTIVE DAYS"), ("147", "REPOSITORIES")]
     for i, (val, label) in enumerate(figures):
         fx = 64 + (W - 128) * (i + 0.5) / 4
         o.append(text(val, fx, 644, 27, t["accent"]))
@@ -189,11 +186,11 @@ def hero(t, d):
 
 
 def main():
-    d = json.loads(DATA.read_text(encoding="utf-8"))
+    s = ghdata.summarise(ghdata.fetch(USER))
     ASSETS.mkdir(parents=True, exist_ok=True)
-    print("generating:")
+    print(f"generating from {s['total']:,} contributions over {s['span']} days:")
     for name, t in THEMES.items():
-        out = hero(t, d)
+        out = hero(t, s)
         (ASSETS / f"hero-{name}.svg").write_text(out + "\n", encoding="utf-8")
         print(f"  assets/hero-{name}.svg  {len(out):>7,} bytes")
 

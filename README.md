@@ -5,6 +5,13 @@
   <img src="assets/hero-light.svg" width="100%" alt="dachanh — infrastructure engineer" />
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/pokemon-dark.svg">
+  <img src="assets/pokemon-light.svg" width="100%" alt="a Magneton, evolving on real contributions" />
+</picture>
+
+<sub>The companion evolves on real contributions and is redrawn every morning.</sub>
+
 </div>
 
 ## About
