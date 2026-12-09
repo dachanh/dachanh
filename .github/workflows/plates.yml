@@ -1,4 +1,4 @@
-name: refresh profile plates
+name: refresh the companion
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/**", ".github/workflows/plates.yml"]
+    paths: [".github/workflows/plates.yml"]
 
 jobs:
   render:
@@ -15,13 +15,6 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: render the hero plate
-        run: python3 tools/art.py
 
       - name: render the companion
         uses: dachanh/git-pokemon@v1
@@ -39,8 +32,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets
           if git diff --staged --quiet; then
-            echo "plates unchanged"
+            echo "the companion is unchanged"
           else
-            git commit -m "refresh plates"
+            git commit -m "refresh the companion"
             git push
           fi

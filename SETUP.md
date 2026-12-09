@@ -5,40 +5,23 @@ trùng tên username và hiển thị ngay trên trang profile.
 
 ## Cấu trúc
 
-README chỉ có **một ảnh duy nhất** ở đầu trang, phần còn lại là markdown thuần. Ảnh đó là
-tấm "hero" gộp hết: tên, sơ đồ cụm k8s, bốn con số của năm, và lịch contribution.
+README có **một ảnh duy nhất** ở đầu trang, phần còn lại là markdown thuần. Repo này
+không vẽ gì cả — ảnh đó do [git-pokemon](https://github.com/dachanh/git-pokemon) vẽ,
+nên ở đây không còn thư mục `tools/`.
 
-Có hai phiên bản, GitHub tự chọn theo theme của người xem:
+Hai phiên bản, GitHub tự chọn theo theme người xem, qua `<picture>` +
+`prefers-color-scheme`:
 
 | file | dùng khi |
 | :-- | :-- |
-| `assets/hero-light.svg` | người xem để GitHub ở light theme — nền giấy ngà |
-| `assets/hero-dark.svg` | dark theme — nền `#0D1117` trùng nền GitHub nên ảnh hoà vào trang |
-| `assets/pokemon-paper.svg` · `pokemon-dark.svg` | tấm Pokémon, do git-pokemon vẽ |
+| `assets/pokemon-paper.svg` | light theme — nền giấy ngà |
+| `assets/pokemon-dark.svg` | dark theme — nền `#0D1117` trùng nền GitHub nên ảnh hoà vào trang |
 
-Chuyển đổi bằng thẻ `<picture>` + `prefers-color-scheme` ở đầu `README.md`.
-
-## Vẽ lại
-
-```bash
-python3 tools/art.py
-```
-
-| Muốn đổi | Sửa chỗ nào |
-| :-- | :-- |
-| Màu | `THEMES` đầu file — hai dict `light` và `dark`, khoá `paper`, `ink`, `accent`, `brass`, `muted`, `rule`, `pods`, `ramp` |
-| Font | Hằng `SERIF` — giữ một họ chung ở cuối chuỗi làm dự phòng |
-| Tên, dòng mô tả | Hàm `hero()`, phần `nameplate` |
-| Sơ đồ cụm | Hàm `hero()`, phần `cluster topology` — toạ độ box, dây nối, mũi tên |
-| Bốn con số | Danh sách `figures` (số repo đang gõ tay là `147`) |
-| Số liệu hero | Không có file tĩnh nào — `tools/ghdata.py` đọc thẳng lịch contribution công khai của GitHub |
-
-Chữ dùng họ font chung (`Georgia`, rồi `serif`) chứ không phải web font, vì GitHub phục vụ
-ảnh qua proxy và proxy đó không tải font ngoài.
+Tên và avatar đã nằm sẵn trên trang profile do GitHub hiển thị, nên README không lặp lại.
 
 ## Con Pokémon tiến hoá
 
-Tấm thứ hai do [**dachanh/git-pokemon**](https://github.com/dachanh/git-pokemon) vẽ —
+Tấm ảnh đó do [**dachanh/git-pokemon**](https://github.com/dachanh/git-pokemon) vẽ —
 dự án riêng, repo này chỉ gọi nó qua `uses:`. Cấu hình nằm trong
 `.github/workflows/plates.yml`:
 
@@ -60,14 +43,17 @@ và sẽ là Charmeleon cho tới khi đủ 4.000.
 
 ## Tự cập nhật
 
-`.github/workflows/plates.yml` chạy 04:17 UTC mỗi ngày (và khi bạn sửa `tools/`), vẽ lại
-cả hai tấm rồi commit nếu có thay đổi. Chạy tay ở tab **Actions** → *refresh profile plates*.
+`.github/workflows/plates.yml` chạy 04:17 UTC mỗi ngày, vẽ lại rồi commit nếu có thay đổi.
+Chạy tay ở tab **Actions** → *refresh the companion*.
 
 Workflow cần quyền ghi: **Settings → Actions → General → Workflow permissions** →
 *Read and write permissions*.
 
 Workflow `snake.yml` cũ đã xoá vì README không dùng nữa. Nhánh `output` vẫn còn,
 xoá được nếu muốn.
+
+Tấm hero (sơ đồ cụm k8s) và `tools/art.py` đã bỏ. Nếu muốn lấy lại thì nó vẫn nằm
+trong lịch sử git: `git show ae32c25:tools/art.py`.
 
 ## Còn phải tự điền
 
