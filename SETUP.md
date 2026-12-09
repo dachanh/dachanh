@@ -5,7 +5,7 @@ trùng tên username và hiển thị ngay trên trang profile.
 
 ## Phong cách
 
-Cổ điển, giấy ngà, mực xanh rêu, điểm nhấn đồng thau. Toàn bộ hình là SVG do
+Cổ điển, giấy ngà, mực xanh navy, điểm nhấn đồng thau. Toàn bộ hình là SVG do
 `tools/art.py` sinh ra: chữ serif thật, nét hairline, không ảnh bitmap, mỗi file chỉ vài KB.
 
 Chữ dùng họ font chung (`Georgia`, rồi `serif`) chứ không phải web font, vì GitHub phục vụ
@@ -20,7 +20,7 @@ python3 tools/art.py
 
 | Muốn đổi | Sửa chỗ nào |
 | :-- | :-- |
-| Màu | Khối `palette` đầu file: `PAPER`, `INK`, `GREEN`, `BRASS`, `BURGUNDY`, `MUTED`, `RULE` |
+| Màu | Khối `palette` đầu file: `PAPER`, `INK`, `NAVY`, `BRASS`, `BURGUNDY`, `MUTED`, `RULE` |
 | Font | Hằng `SERIF` — giữ một họ chung ở cuối chuỗi làm dự phòng |
 | Chữ trên banner | Hàm `banner()` — tên, dòng mô tả, `EST. MMXVII` |
 | Sơ đồ cụm | Hàm `cluster()` — toạ độ box, dây nối, mũi tên |
@@ -48,7 +48,7 @@ trông lạc quẻ. Muốn bật lại thì thêm dòng này vào mục *The yea
 <img src="https://raw.githubusercontent.com/dachanh/dachanh/output/github-snake.svg" width="100%" alt="" />
 ```
 
-Màu con rắn đã chỉnh về đúng dải xanh rêu của bộ này. Không muốn dùng nữa thì xoá
+Màu con rắn đã chỉnh về đúng dải navy của bộ này. Không muốn dùng nữa thì xoá
 `.github/workflows/` và nhánh `output`.
 
 ## Còn phải tự điền

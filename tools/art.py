@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the SVG artwork for the dachanh GitHub profile README.
 
-Quiet and typographic: ivory card stock, deep forest ink, brass accents,
+Quiet and typographic: ivory card stock, deep navy ink, brass accents,
 hairline rules. Type is set in generic families (Georgia, then serif), because
 GitHub serves these files through an image proxy that refuses to load a web
 font — a generic family resolves against whatever the reader already has.
@@ -19,7 +19,7 @@ DATA = pathlib.Path(__file__).resolve().parent / "wrapped-2026.json"
 PAPER = "#F5F1E8"
 PAPER2 = "#EDE7D9"
 INK = "#1F2420"
-GREEN = "#2E4635"
+NAVY = "#1F3147"
 BRASS = "#A8884C"
 BURGUNDY = "#6B2F33"
 MUTED = "#7D7566"
@@ -110,9 +110,9 @@ def banner():
     cx = W / 2
     # monogram
     o.append(f'<circle cx="{cx}" cy="86" r="27" fill="none" stroke="{BRASS}" stroke-width="1.1"/>')
-    o.append(text("D", cx, 96, 30, GREEN, ls=0))
+    o.append(text("D", cx, 96, 30, NAVY, ls=0))
     # name
-    o.append(text("DACHANH", cx, 186, 76, GREEN, ls=20))
+    o.append(text("DACHANH", cx, 186, 76, NAVY, ls=20))
     # rule with a lozenge
     o.append(line(cx - 150, 214, cx - 16, 214, RULE, 1))
     o.append(line(cx + 16, 214, cx + 150, 214, RULE, 1))
@@ -167,8 +167,8 @@ def cluster():
     o.append(tri(458, 124, 6, MUTED))
 
     # control plane
-    o.append(box(466, 88, 474, 72, PAPER2, GREEN, 1.3, rx=2))
-    o.append(text("CONTROL PLANE", 703, 112, 13, GREEN, ls=4))
+    o.append(box(466, 88, 474, 72, PAPER2, NAVY, 1.3, rx=2))
+    o.append(text("CONTROL PLANE", 703, 112, 13, NAVY, ls=4))
     for bx, label in ((486, "api"), (636, "etcd"), (786, "sched")):
         o.append(box(bx, 122, 134, 26, PAPER, RULE, 1, rx=2))
         o.append(text(label.upper(), bx + 67, 140, 12, MUTED, ls=3))
@@ -181,7 +181,7 @@ def cluster():
         o.append(tri(x, 240, 6, MUTED, "d"))
 
     # workers
-    ramp = [GREEN, "#44604C", BRASS, "#8C7A57", BURGUNDY, "#55413F"]
+    ramp = [NAVY, "#3A5370", BRASS, "#8C7A57", BURGUNDY, "#55413F"]
     for i, nx in enumerate((60, 390, 720)):
         o.append(box(nx, 246, 220, 118, PAPER2, INK, 1.1, rx=2))
         o.append(text(f"NODE-{i + 1}", nx + 110, 272, 13, INK, ls=4))
@@ -193,7 +193,7 @@ def cluster():
 
     # out to the world
     wire(500, 364, 500, 392)
-    node_box(390, 392, 220, 44, "ingress", GREEN, PAPER2, 13)
+    node_box(390, 392, 220, 44, "ingress", NAVY, PAPER2, 13)
     wire(610, 414, 662, 414, True)
     o.append(tri(670, 414, 6, MUTED))
     node_box(678, 392, 160, 44, "users", RULE, PAPER, 13)
@@ -206,7 +206,7 @@ def skills(langs):
     H = 126 + len(rows) * 46
     o = card(H)
     o.append(text("LANGUAGE MIX", W / 2, 68, 13, MUTED, ls=5))
-    shades = [GREEN, "#3E5A46", "#57755C", BRASS, "#A99A78", MUTED]
+    shades = [NAVY, "#2E4660", "#48607A", BRASS, "#A99A78", MUTED]
     y = 112
     for i, (name, pct) in enumerate(rows):
         o.append(text(name, 70, y + 5, 19, INK, anchor="start", ls=1))
@@ -234,11 +234,11 @@ def year_card(d):
     H = 502
     o = card(H)
     o.append(text("THE YEAR", W / 2, 72, 13, MUTED, ls=5))
-    o.append(text("2026", W / 2, 136, 54, GREEN, ls=12))
+    o.append(text("2026", W / 2, 136, 54, NAVY, ls=12))
     o.append(line(430, 160, 570, 160, RULE, 1))
 
     rows = [("Contributions", f"{total:,}", INK),
-            ("Longest streak", f"{streak} days", GREEN),
+            ("Longest streak", f"{streak} days", NAVY),
             ("Days with a commit", f"{len(active)} of {len(cal)}", INK),
             ("Busiest day", f"{bm} — {best['count']}", BURGUNDY)]
     y = 206
@@ -248,7 +248,7 @@ def year_card(d):
         o.append(line(90, y + 13, 910, y + 13, RULE, 0.8))
         y += 44
 
-    ramp = ["#E7E1D1", "#C8D2BC", "#9DB096", "#6B8A6E", GREEN]
+    ramp = ["#E7E1D1", "#C3CCD6", "#93A4B6", "#5A7088", NAVY]
     cell, pitch = 9, 11
     weeks = 1 + sum(1 for i, c in enumerate(cal) if i and c["weekday"] == 0)
     gx, gy = (W - weeks * pitch) / 2, 382
