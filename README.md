@@ -12,31 +12,25 @@
 ## About
 
 I work on the layer everything else stands on — clusters, delivery pipelines, and the
-plumbing that is only ever noticed when it breaks.
+plumbing nobody thinks about until the morning it stops working.
 
-Go for services and tooling, Python for data work. Kubernetes and Kustomize for delivery,
-with Git as the thing that decides what is supposed to be running: Argo CD reconciles the
-repository into the cluster, and if it drifts, it gets put back.
+Go for services and tooling, Python for data. Kubernetes and Kustomize for delivery, and
+Git as the thing that decides what is supposed to be running: Argo CD reconciles the
+repository into the cluster, and when the two disagree, the cluster is the one that is
+wrong.
 
-On GitHub since 2017. The public repositories here are mostly laboratories — most of 2026
-happened in private ones.
+On GitHub since 2017. The public repositories here are laboratories — most of 2026 happened
+in private ones, which is the usual fate of this work: the better it goes, the less there
+is to show.
+
+<!-- Dòng "Lately" này nên sửa tay vài tháng một lần — nó là thứ duy nhất trong README
+     không tự cập nhật. Thấy không ổn thì xoá cả dòng, phần còn lại vẫn đứng được. -->
+**Lately** &nbsp;Three empty repositories with ambitious names — a QEMU kernel driver, an
+LLM playground, a database from the bottom up. The names came first. They usually do.
 
 **Languages** &nbsp;Go 46% · Python 20% · JavaScript 16% · CSS 12% · HTML 4% · Dockerfile 2%<br/>
 **Platform** &nbsp;Kubernetes · Kustomize · Argo CD · Docker · Terraform · Linux<br/>
 **Data** &nbsp;PostgreSQL · Kafka · Debezium · Airflow · dbt
-
-## Selected work
-
-| Repository | | |
-| :-- | :-- | :-- |
-| [design-webhook-system](https://github.com/dachanh/design-webhook-system) | designing a webhook delivery system | Python |
-| [kafka-debezium-lightsail-postgresql](https://github.com/dachanh/kafka-debezium-lightsail-postgresql) | change data capture: Postgres → Debezium → Kafka | Shell |
-| [healthy-app](https://github.com/dachanh/healthy-app) | a Go and Postgres service, schema sketched in dbdiagram | Go |
-| [gopher-serverless](https://github.com/dachanh/gopher-serverless) | serverless handlers written in Go | Go |
-| [demo-terraform](https://github.com/dachanh/demo-terraform) | infrastructure as code, the small version | HCL |
-| [seahorse-chess-game](https://github.com/dachanh/seahorse-chess-game) | bầu cua cá cọp in the browser | JavaScript |
-| [coding-gopher](https://github.com/dachanh/coding-gopher) | a Go practice ground | Go |
-| [leet-code-challenge](https://github.com/dachanh/leet-code-challenge) | keeping the algorithm muscles awake | Go |
 
 ## Elsewhere
 

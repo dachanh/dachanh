@@ -61,5 +61,14 @@ trong lịch sử git: `git show ae32c25:tools/art.py`.
   đưa email thật lên trang public.
 - Profile GitHub đang trống **name**, **bio**, **location** — nên điền ở
   [github.com/settings/profile](https://github.com/settings/profile), README không thay thế được.
-- Repo rỗng (`kernel-drivers-qemu`, `LLM-playground`, `build-own-fundamental-db`) không được
-  đưa vào mục *Selected work*. Khi nào có code thì thêm vào bảng.
+- Dòng **Lately** trong README là phần duy nhất phải sửa tay — nó đang nói về ba repo rỗng
+  (`kernel-drivers-qemu`, `LLM-playground`, `build-own-fundamental-db`). Khi nào có code thật
+  thì viết lại dòng đó, hoặc xoá đi.
+
+## Không còn bảng *Selected work*
+
+README từng có bảng liệt kê 8 repo. Bỏ rồi: bảng đó phải sửa tay mỗi lần có việc mới, mà
+phần lớn việc thật lại nằm trong repo private nên bảng luôn kể sai câu chuyện. Repo công
+khai vẫn tự hiện ở mục *Popular repositories* và pinned repos trên trang profile — ghim
+bằng tay ở [github.com/dachanh](https://github.com/dachanh) thì đúng việc hơn là viết lại
+markdown. Muốn lấy lại bảng cũ: `git show 2b39512:README.md`.
